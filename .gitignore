@@ -66,19 +66,19 @@ rosbag2_*/
 __pycache__
 .vscode
 
-src/rosboard/bin/startup
+src/platform/rosboard/bin/startup
 
 # vcstool 管理的仓库（见 repos/lookie.repos），不纳入本仓库
-/src/lookie/lookie_ros/
-/src/lookie/lookie_description/
-/src/lookie/kstone/
-/src/lookie/kstone_ros/
-/src/lookie/xr_media_ros/
-/src/lookie/devices/head_ros/
-/src/lookie/devices/fold_ros/
-/src/lookie/devices/lift_ros/
-/src/lookie/devices/mobile_base/lookie_neo_base/
-/src/lookie/devices/mobile_base/lookie_trio_base/
-/src/lookie/devices/agx_arm_ros/
-/src/lookie/devices/mobile_base/ugv_sdk/
-/src/lookie/devices/camera-ros2/realsense-ros/
+/src/robot/lookie_ros/
+/src/robot/lookie_description/
+/src/control/kstone/
+/src/control/kstone_ros/
+/src/teleop/xr_media_ros/
+/src/drivers/actuator/head_ros/
+/src/drivers/actuator/lift_ros/
+/src/drivers/actuator/fold_ros/
+/src/drivers/arm/agx_arm_ros/
+/src/drivers/chassis/lookie_neo_base/
+/src/drivers/chassis/lookie_trio_base/
+/src/drivers/chassis/ugv_sdk/
+/src/drivers/camera/realsense-ros/

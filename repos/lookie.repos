@@ -1,53 +1,53 @@
 repositories:
-  lookie/lookie_ros:
+  robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
     version: main
-  lookie/lookie_description:
+  robot/lookie_description:
     type: git
     url: git@github.com:AgilexOpensource/lookie_description.git
     version: master
-  lookie/kstone:
+  control/kstone:
     type: git
     url: https://github.com/AgilexOpensource/kstone.git
     version: main
-  lookie/kstone_ros:
+  control/kstone_ros:
     type: git
     url: https://github.com/AgilexOpensource/kstone_ros.git
     version: main
-  lookie/xr_media_ros:
+  teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
     version: main
-  lookie/devices/head_ros:
+  drivers/actuator/head_ros:
     type: git
     url: https://github.com/AgilexOpensource/head_ros.git
     version: main
-  lookie/devices/fold_ros:
-    type: git
-    url: https://github.com/AgilexOpensource/fold_ros.git
-    version: main
-  lookie/devices/lift_ros:
+  drivers/actuator/lift_ros:
     type: git
     url: https://github.com/AgilexOpensource/lift_ros.git
     version: main
-  lookie/devices/mobile_base/lookie_neo_base:
+  drivers/actuator/fold_ros:
     type: git
-    url: https://github.com/AgilexOpensource/lookie_neo_base.git
+    url: https://github.com/AgilexOpensource/fold_ros.git
     version: main
-  lookie/devices/mobile_base/lookie_trio_base:
-    type: git
-    url: https://github.com/AgilexOpensource/lookie_trio_base.git
-    version: main
-  lookie/devices/agx_arm_ros:
+  drivers/arm/agx_arm_ros:
     type: git
     url: https://github.com/agilexrobotics/agx_arm_ros.git
     version: ros2
-  lookie/devices/mobile_base/ugv_sdk:
+  drivers/chassis/lookie_neo_base:
+    type: git
+    url: https://github.com/AgilexOpensource/lookie_neo_base.git
+    version: main
+  drivers/chassis/lookie_trio_base:
+    type: git
+    url: https://github.com/AgilexOpensource/lookie_trio_base.git
+    version: main
+  drivers/chassis/ugv_sdk:
     type: git
     url: https://github.com/westonrobot/ugv_sdk.git
     version: main
-  lookie/devices/camera-ros2/realsense-ros:
+  drivers/camera/realsense-ros:
     type: git
     url: https://github.com/realsenseai/realsense-ros.git
     version: 4.56.4
