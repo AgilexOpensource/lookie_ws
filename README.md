@@ -56,3 +56,7 @@ vcs export --exact-with-tags src > repos/lookie.lock.repos  # 发布前锁定版
 - 锁定版本前确认各仓库提交已推送（`vcs status src` 无 ahead）。
 - `repos/*.repos` 中不写注释：锁定文件由 `vcs export` 整体重新生成，注释会被覆盖，说明统一写在本 README。
 - 新增仓库：在 `repos/lookie.repos` 增加条目，并在 `.gitignore` 末尾加对应路径。提交前用 `git add -A -n` 确认没有嵌套仓库被加入。
+
+## VS Code
+
+用 VS Code 打开根目录下的 `lookie_ws.code-workspace`（**File → Open Workspace from File**，标题栏显示 `lookie_ws (Workspace)` 即生效）。源代码管理面板会自动列出本仓库、工作空间内 4 层以内的全部 git 仓库及其子模块（跳过 `build`、`install`、`log`），新增仓库无需改配置；超过 4 层时调大 `git.repositoryScanMaxDepth`。

@@ -1,0 +1,33 @@
+{
+  "folders": [
+    {
+      "name": "lookie_ws",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "git.autoRepositoryDetection": "subFolders",
+    "git.repositoryScanMaxDepth": 4,
+    "git.repositoryScanIgnoredFolders": [
+      "build",
+      "install",
+      "log",
+      "node_modules"
+    ],
+    "git.detectSubmodules": true,
+    "git.detectSubmodulesLimit": 100,
+    "scm.alwaysShowRepositories": true,
+    "scm.repositories.visible": 0,
+    "files.watcherExclude": {
+      "**/build/**": true,
+      "**/install/**": true,
+      "**/log/**": true
+    },
+    "search.exclude": {
+      "build": true,
+      "install": true,
+      "log": true
+    },
+    "scm.repositories.sortOrder": "path"
+  }
+}
