@@ -1,0 +1,9 @@
+repositories:
+  can_tools:
+    type: git
+    url: git@github.com:AgilexOpensource/can_tools.git
+    version: 0.1.0
+  set_cpu_performance:
+    type: git
+    url: git@github.com:AgilexOpensource/set_cpu_performance.git
+    version: 03d2e10f169d804439a713fff2267b39808059e8

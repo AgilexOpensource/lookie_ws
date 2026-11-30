@@ -1,2 +1,0 @@
-DeviceInfo info
-DeviceStatus status

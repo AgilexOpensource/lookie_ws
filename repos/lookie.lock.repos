@@ -31,6 +31,22 @@ repositories:
     type: git
     url: https://github.com/agilexrobotics/agx_arm_ros.git
     version: 747d0722074d4cebc095d8d44f3ef68d2023ba6f
+  drivers/camera/camera-compress-ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/camera-compress-ros2.git
+    version: a79632eb122ce21d0db968b51c6e672eb42ceaaa
+  drivers/camera/camera_fisheye_ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/camera_fisheye_ros2.git
+    version: f210525a33465f073296cb12a92756b72fd9c806
+  drivers/camera/fisheye-manager:
+    type: git
+    url: git@github.com:AgilexOpensource/fisheye-manager.git
+    version: 5a8ff2ecdc5c250d1537815b74e1e7b3cae8a7c4
+  drivers/camera/realsense-manager:
+    type: git
+    url: git@github.com:AgilexOpensource/realsense-manager.git
+    version: 00694adf95c199e94a8082aa3006b34ad7b64db6
   drivers/camera/realsense-ros:
     type: git
     url: https://github.com/realsenseai/realsense-ros.git
@@ -47,6 +63,18 @@ repositories:
     type: git
     url: https://github.com/westonrobot/ugv_sdk.git
     version: v0.10.0
+  drivers/imu/hi04_can_ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/hi04_can_ros2.git
+    version: 3eec92e87c472ab4537c03b524efab0ddee2b260
+  drivers/imu/hi04_serial_ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/hi04_serial_ros2.git
+    version: 0.2.0
+  platform/launch-control-ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/launch-control-ros2.git
+    version: bc90f99c50ec6fa532e913656fac728de4a30deb
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git

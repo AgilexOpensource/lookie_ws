@@ -1,2 +1,0 @@
-AliasConfig config
-AliasStatus status

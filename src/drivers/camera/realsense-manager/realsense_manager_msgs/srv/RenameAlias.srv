@@ -1,6 +1,0 @@
-string alias
-string new_alias
----
-bool success
-string message
-uint64 config_revision

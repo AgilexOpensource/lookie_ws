@@ -1,1 +1,0 @@
-"""RealSense camera configuration manager."""

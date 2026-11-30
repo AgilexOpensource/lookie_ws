@@ -68,7 +68,7 @@ __pycache__
 
 src/platform/rosboard/bin/startup
 
-# vcstool 管理的仓库（见 repos/lookie.repos），不纳入本仓库
+# vcstool 管理的仓库（见 repos/lookie.repos、repos/tools.repos），不纳入本仓库
 /src/robot/lookie_ros/
 /src/description/lookie_description/
 /src/description/convert_meshes_to_glb/
@@ -83,3 +83,12 @@ src/platform/rosboard/bin/startup
 /src/drivers/chassis/lookie_trio_base/
 /src/drivers/chassis/ugv_sdk/
 /src/drivers/camera/realsense-ros/
+/src/drivers/camera/fisheye-manager/
+/src/drivers/camera/realsense-manager/
+/src/drivers/camera/camera_fisheye_ros2/
+/src/drivers/camera/camera-compress-ros2/
+/src/drivers/imu/hi04_can_ros2/
+/src/drivers/imu/hi04_serial_ros2/
+/src/platform/launch-control-ros2/
+/tools/can_tools/
+/tools/set_cpu_performance/
