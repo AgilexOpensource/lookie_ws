@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Lookie 整机 ROS 2 Humble 工作空间。各功能包位于各自的 git 仓库，由 [vcstool](https://github.com/dirk-thomas/vcstool) 按 `repos/` 中的清单拉取到对应目录。
+Lookie 整机 ROS 2 Humble 工作空间。`repos/` 中列出的仓库由 [vcstool](https://github.com/dirk-thomas/vcstool) 拉取到对应目录。
 
 ## 快速开始
 
@@ -45,3 +45,7 @@ lookie_ws/
 ## VS Code
 
 用 VS Code 打开根目录下的 `lookie_ws.code-workspace`（**File → Open Workspace from File**，标题栏显示 `lookie_ws (Workspace)` 即生效）。源代码管理面板会自动列出工作空间内的全部 git 仓库及其子模块。
+
+## 贡献
+
+请参考 [贡献指南](CONTRIBUTING.zh-CN.md)。

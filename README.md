@@ -2,7 +2,7 @@
 
 [中文](README.zh-CN.md)
 
-ROS 2 Humble workspace for the Lookie robots. Each package lives in its own git repository and is pulled into place by [vcstool](https://github.com/dirk-thomas/vcstool) from the lists in `repos/`.
+ROS 2 Humble workspace for the Lookie robots. The repositories listed in `repos/` are pulled into place by [vcstool](https://github.com/dirk-thomas/vcstool).
 
 ## Quick start
 
@@ -45,3 +45,7 @@ lookie_ws/
 ## VS Code
 
 Open `lookie_ws.code-workspace` at the root in VS Code (**File → Open Workspace from File**; the title bar then shows `lookie_ws (Workspace)`). The Source Control view lists every git repository in the workspace, together with their submodules.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md).
