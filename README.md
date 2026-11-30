@@ -1,63 +1,65 @@
 # lookie_ws
 
-Lookie 整机 ROS 2 Humble 工作空间。本仓库只保存集成层代码和仓库清单，其余仓库由 [vcstool](https://github.com/dirk-thomas/vcstool) 按 `repos/` 中的清单拉取。
+[中文](README.zh-CN.md)
 
-## 快速开始
+ROS 2 Humble workspace for the Lookie robots. This repository holds only the integration-layer code and the repository lists; all other repositories are pulled by [vcstool](https://github.com/dirk-thomas/vcstool) from the lists in `repos/`.
+
+## Quick start
 
 ```bash
 git clone https://github.com/AgilexOpensource/lookie_ws.git && cd lookie_ws
-vcs import --recursive src < repos/lookie.repos        # 开发：跟踪各仓库分支
-# vcs import --recursive src < repos/lookie.lock.repos # 复现：锁定到发布版本
+vcs import --recursive src < repos/lookie.repos        # development: follow each repository's branch
+# vcs import --recursive src < repos/lookie.lock.repos # reproduce: exact release versions
 rosdep install --from-paths src --ignore-src -r -y
 colcon build
 ```
 
-## 目录结构
+## Layout
 
 ```text
 lookie_ws/
-├── repos/                 vcstool 清单
-│   ├── lookie.repos       开发用，跟踪分支
-│   └── lookie.lock.repos  发布用，精确版本（自动生成）
-├── tools/                 主机运维脚本，非 ROS 包
+├── repos/                 vcstool lists
+│   ├── lookie.repos       development, follows branches
+│   └── lookie.lock.repos  release, exact versions (generated)
+├── tools/                 host maintenance scripts, not ROS packages
 └── src/
-    ├── robot/             整机集成（与机型相关）
-    ├── description/       机器人模型及模型生成工具
-    ├── control/           控制算法
-    ├── navigation/        导航
-    ├── teleop/            遥操作
-    ├── drivers/           硬件驱动
-    │   ├── actuator/      头部、升降、折叠等关节执行器
-    │   ├── arm/           机械臂
-    │   ├── camera/        相机驱动、管理与压缩
-    │   ├── chassis/       底盘
+    ├── robot/             robot integration (model specific)
+    ├── description/       robot models and model generators
+    ├── control/           control algorithms
+    ├── navigation/        navigation
+    ├── teleop/            teleoperation
+    ├── drivers/           hardware drivers
+    │   ├── actuator/      joint actuators: head, lift, fold
+    │   ├── arm/           arms
+    │   ├── camera/        camera drivers, management and compression
+    │   ├── chassis/       chassis
     │   └── imu/           IMU
-    ├── platform/          系统平台（进程管理、Web 面板）
-    └── data/              数据采集
+    ├── platform/          system platform (process manager, web dashboard)
+    └── data/              data collection
 ```
 
-目录来源：`.gitignore` 末尾列出的路径由 vcstool 管理，各自是独立的 git 仓库；其余目录属于本仓库。
+The paths listed at the end of `.gitignore` are managed by vcstool, and each is a separate git repository. All other directories belong to this repository.
 
-## 命名规则
+## Naming
 
-- 分类目录：单个小写英文单词、单数，不加 `ros2` 后缀；最多两层。
-- 仓库目录名与远程仓库名一致；包目录名与 `package.xml` 中的 `<name>` 一致。
+- Category directories: one lowercase English word, singular, no `ros2` suffix; at most two levels.
+- A repository directory has the name of its remote repository; a package directory has the `<name>` in its `package.xml`.
 
-## 日常操作
+## Daily use
 
 ```bash
-vcs status src                                              # 各仓库分支与修改状态
-vcs diff src                                                # 各仓库未提交修改
-vcs pull src                                                # 更新到各分支最新
-vcs export --exact-with-tags src > repos/lookie.lock.repos  # 发布前锁定版本
+vcs status src                                              # branch and changes of each repository
+vcs diff src                                                # uncommitted changes of each repository
+vcs pull src                                                # update to the latest commit of each branch
+vcs export --exact-with-tags src > repos/lookie.lock.repos  # pin versions before a release
 ```
 
-- 修改 vcstool 管理的仓库：进入该目录按其自身流程提交、推送。
-- 修改本仓库内容：在根目录正常提交。
-- 锁定版本前确认各仓库提交已推送（`vcs status src` 无 ahead）。
-- `repos/*.repos` 中不写注释：锁定文件由 `vcs export` 整体重新生成，注释会被覆盖，说明统一写在本 README。
-- 新增仓库：在 `repos/lookie.repos` 增加条目，并在 `.gitignore` 末尾加对应路径。提交前用 `git add -A -n` 确认没有嵌套仓库被加入。
+- To change a vcstool-managed repository, commit and push inside its directory, following that repository's own workflow.
+- To change this repository, commit at the root as usual.
+- Before pinning versions, make sure every repository's commits are pushed (`vcs status src` shows no ahead).
+- Do not write comments in `repos/*.repos`: `vcs export` regenerates the lock file as a whole and drops them. Keep notes in the README.
+- To add a repository, add an entry to `repos/lookie.repos` and its path to the end of `.gitignore`. Before committing, run `git add -A -n` to make sure no nested repository is added.
 
 ## VS Code
 
-用 VS Code 打开根目录下的 `lookie_ws.code-workspace`（**File → Open Workspace from File**，标题栏显示 `lookie_ws (Workspace)` 即生效）。源代码管理面板会自动列出本仓库、工作空间内 4 层以内的全部 git 仓库及其子模块（跳过 `build`、`install`、`log`），新增仓库无需改配置；超过 4 层时调大 `git.repositoryScanMaxDepth`。
+Open `lookie_ws.code-workspace` at the root in VS Code (**File → Open Workspace from File**; the title bar then shows `lookie_ws (Workspace)`). The Source Control view lists this repository and every git repository within 4 levels of the workspace, together with their submodules (`build`, `install` and `log` are skipped). New repositories need no configuration change; if one is deeper than 4 levels, raise `git.repositoryScanMaxDepth`.
