@@ -48,6 +48,10 @@
 2. 用 `git rm -r <path>` 从本仓库移除。
 3. 按[新增仓库](#新增仓库)在原路径加入新仓库。
 
+## 新增 Python 依赖
+
+rosdep 能解析的依赖在 `package.xml` 中声明。需用 pip 安装的 Python SDK，加到 `requirements.txt`，锁定版本加到 `requirements.lock.txt`；也可用 `-r <路径>` 引用仓库自带的文件，如 `-r src/robot/lookie_ros/requirements.txt`。
+
 ## 更新锁定文件
 
 先确认各仓库的提交都已推送（`vcs status src tools` 无 ahead），然后：

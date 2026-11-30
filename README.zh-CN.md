@@ -13,6 +13,8 @@ vcs import --recursive tools < repos/tools.repos        # 主机工具
 # vcs import --recursive src < repos/lookie.lock.repos   # 复现：锁定到发布版本
 # vcs import --recursive tools < repos/tools.lock.repos
 rosdep install --from-paths src --ignore-src -r -y
+pip3 install -r requirements.txt                        # Python SDK
+# pip3 install -r requirements.lock.txt                # 复现：锁定版本
 colcon build
 ```
 
@@ -20,6 +22,7 @@ colcon build
 
 ```text
 lookie_ws/
+├── requirements.txt       pip 安装的 Python SDK；requirements.lock.txt 为锁定版本
 ├── repos/                 vcstool 清单
 │   ├── lookie.repos       ROS 包仓库，开发用，跟踪分支，导入到 src/
 │   ├── lookie.lock.repos  同上，发布用，精确版本（自动生成）

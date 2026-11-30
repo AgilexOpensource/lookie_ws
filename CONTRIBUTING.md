@@ -48,6 +48,10 @@ Code may start in this repository and move to its own repository once it becomes
 2. Remove it from this repository with `git rm -r <path>`.
 3. Add the new repository at the same path by following [Add a repository](#add-a-repository).
 
+## Add a Python dependency
+
+Declare dependencies that rosdep can resolve in `package.xml`. For a Python SDK installed with pip, add it to `requirements.txt` and its pinned version to `requirements.lock.txt`, or reference a repository's own files with `-r <path>`, e.g. `-r src/robot/lookie_ros/requirements.txt`.
+
 ## Update the lock files
 
 Make sure every repository's commits are pushed (`vcs status src tools` shows no ahead), then:

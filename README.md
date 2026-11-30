@@ -13,6 +13,8 @@ vcs import --recursive tools < repos/tools.repos        # host tools
 # vcs import --recursive src < repos/lookie.lock.repos   # reproduce: exact release versions
 # vcs import --recursive tools < repos/tools.lock.repos
 rosdep install --from-paths src --ignore-src -r -y
+pip3 install -r requirements.txt                        # Python SDKs
+# pip3 install -r requirements.lock.txt                # reproduce: exact versions
 colcon build
 ```
 
@@ -20,6 +22,7 @@ colcon build
 
 ```text
 lookie_ws/
+├── requirements.txt       Python SDKs installed with pip; requirements.lock.txt pins versions
 ├── repos/                 vcstool lists
 │   ├── lookie.repos       ROS package repositories, development, follows branches, imported into src/
 │   ├── lookie.lock.repos  same, release, exact versions (generated)
