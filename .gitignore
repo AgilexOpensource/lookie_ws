@@ -70,7 +70,8 @@ src/platform/rosboard/bin/startup
 
 # vcstool 管理的仓库（见 repos/lookie.repos），不纳入本仓库
 /src/robot/lookie_ros/
-/src/robot/lookie_description/
+/src/description/lookie_description/
+/src/description/convert_meshes_to_glb/
 /src/control/kstone/
 /src/control/kstone_ros/
 /src/teleop/xr_media_ros/

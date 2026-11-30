@@ -3,9 +3,13 @@ repositories:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
     version: main
-  robot/lookie_description:
+  description/lookie_description:
     type: git
     url: git@github.com:AgilexOpensource/lookie_description.git
+    version: master
+  description/convert_meshes_to_glb:
+    type: git
+    url: git@github.com:AgilexOpensource/convert_meshes_to_glb.git
     version: master
   control/kstone:
     type: git

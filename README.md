@@ -22,6 +22,7 @@ lookie_ws/
 ├── tools/                 主机运维脚本，非 ROS 包
 └── src/
     ├── robot/             整机集成（与机型相关）
+    ├── description/       机器人模型及模型生成工具
     ├── control/           控制算法
     ├── navigation/        导航
     ├── teleop/            遥操作
