@@ -79,6 +79,10 @@ repositories:
     type: git
     url: git@github.com:AgilexOpensource/hi04_serial_ros2.git
     version: master
+  navigation/agx_3dnav_opensource:
+    type: git
+    url: git@github.com:AgilexOpensource/agx_3dnav_opensource.git
+    version: feat/lookie-ws-integration
   platform/launch-control-ros2:
     type: git
     url: git@github.com:AgilexOpensource/launch-control-ros2.git

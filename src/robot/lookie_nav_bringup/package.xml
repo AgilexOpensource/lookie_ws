@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>lookie_nav_bringup</name>
+  <version>0.1.0</version>
+  <description>
+    Lookie adapter for agx_3dnav_bringup: maps the trio and neo platforms to the navigation
+    stack's robot parameters (extrinsics, MID360 network, velocity output topic).
+  </description>
+  <maintainer email="1506289682@qq.com">jack</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>agx_3dnav_bringup</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
