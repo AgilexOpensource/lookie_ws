@@ -2,7 +2,7 @@ repositories:
   control/kstone:
     type: git
     url: https://github.com/AgilexOpensource/kstone.git
-    version: a8d65709facfe1975c5055e81c3fc5f799fa8138
+    version: a9192b90595624bed8a49ae89c52e95945fd291f
   control/kstone_ros:
     type: git
     url: https://github.com/AgilexOpensource/kstone_ros.git
@@ -82,7 +82,7 @@ repositories:
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
-    version: 62cfcc0b60bc314b2ce840b95102cd32ce6b55e9
+    version: c0decbd07b1feb1635be34aa4fc9d9b466ab880e
   teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
