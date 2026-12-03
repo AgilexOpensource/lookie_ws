@@ -41,7 +41,7 @@
 
    ```bash
    git subtree split --prefix=<path> -b <name>
-   git push git@github.com:<owner>/<name>.git <name>:main
+   git push https://github.com/<owner>/<name>.git <name>:main
    git branch -D <name>
    ```
 

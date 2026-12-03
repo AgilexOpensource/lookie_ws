@@ -5,11 +5,11 @@ repositories:
     version: main
   description/lookie_description:
     type: git
-    url: git@github.com:AgilexOpensource/lookie_description.git
+    url: https://github.com/AgilexOpensource/lookie_description.git
     version: master
   description/convert_meshes_to_glb:
     type: git
-    url: git@github.com:AgilexOpensource/convert_meshes_to_glb.git
+    url: https://github.com/AgilexOpensource/convert_meshes_to_glb.git
     version: master
   control/kstone:
     type: git
@@ -57,33 +57,33 @@ repositories:
     version: 4.56.4
   drivers/camera/fisheye-manager:
     type: git
-    url: git@github.com:AgilexOpensource/fisheye-manager.git
+    url: https://github.com/AgilexOpensource/fisheye-manager.git
     version: master
   drivers/camera/realsense-manager:
     type: git
-    url: git@github.com:AgilexOpensource/realsense-manager.git
+    url: https://github.com/AgilexOpensource/realsense-manager.git
     version: master
   drivers/camera/camera_fisheye_ros2:
     type: git
-    url: git@github.com:AgilexOpensource/camera_fisheye_ros2.git
+    url: https://github.com/AgilexOpensource/camera_fisheye_ros2.git
     version: master
   drivers/camera/camera-compress-ros2:
     type: git
-    url: git@github.com:AgilexOpensource/camera-compress-ros2.git
+    url: https://github.com/AgilexOpensource/camera-compress-ros2.git
     version: master
   drivers/imu/hi04_can_ros2:
     type: git
-    url: git@github.com:AgilexOpensource/hi04_can_ros2.git
+    url: https://github.com/AgilexOpensource/hi04_can_ros2.git
     version: main
   drivers/imu/hi04_serial_ros2:
     type: git
-    url: git@github.com:AgilexOpensource/hi04_serial_ros2.git
+    url: https://github.com/AgilexOpensource/hi04_serial_ros2.git
     version: master
   navigation/agx_3dnav_opensource:
     type: git
-    url: git@github.com:AgilexOpensource/agx_3dnav_opensource.git
+    url: https://github.com/AgilexOpensource/agx_3dnav_opensource.git
     version: feat/lookie-ws-integration
   platform/launch-control-ros2:
     type: git
-    url: git@github.com:AgilexOpensource/launch-control-ros2.git
+    url: https://github.com/AgilexOpensource/launch-control-ros2.git
     version: master
