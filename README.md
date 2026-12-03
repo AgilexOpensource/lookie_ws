@@ -1,0 +1,54 @@
+# lookie_ws
+
+[中文](README.zh-CN.md)
+
+ROS 2 Humble workspace for the Lookie robots. The repositories listed in `repos/` are pulled into place by [vcstool](https://github.com/dirk-thomas/vcstool).
+
+## Quick start
+
+```bash
+git clone https://github.com/AgilexOpensource/lookie_ws.git && cd lookie_ws
+vcs import --recursive src < repos/lookie.repos          # development: follow each repository's branch
+vcs import --recursive tools < repos/tools.repos        # host tools
+# vcs import --recursive src < repos/lookie.lock.repos   # reproduce: exact release versions
+# vcs import --recursive tools < repos/tools.lock.repos
+rosdep install --from-paths src --ignore-src -r -y
+pip3 install -r requirements.txt                        # Python SDKs
+# pip3 install -r requirements.lock.txt                # reproduce: exact versions
+colcon build
+```
+
+## Layout
+
+```text
+lookie_ws/
+├── requirements.txt       Python SDKs installed with pip; requirements.lock.txt pins versions
+├── repos/                 vcstool lists
+│   ├── lookie.repos       ROS package repositories, development, follows branches, imported into src/
+│   ├── lookie.lock.repos  same, release, exact versions (generated)
+│   ├── tools.repos        host tool repositories, imported into tools/
+│   └── tools.lock.repos   same, exact versions (generated)
+├── tools/                 host maintenance scripts, not ROS packages
+└── src/
+    ├── robot/             robot integration (model specific)
+    ├── description/       robot models and model generators
+    ├── control/           control algorithms
+    ├── navigation/        navigation
+    ├── teleop/            teleoperation
+    ├── drivers/           hardware drivers
+    │   ├── actuator/      joint actuators: head, lift, fold
+    │   ├── arm/           arms
+    │   ├── camera/        camera drivers, management and compression
+    │   ├── chassis/       chassis
+    │   └── imu/           IMU
+    ├── platform/          system platform (process manager, web dashboard)
+    └── data/              data collection
+```
+
+## VS Code
+
+Open `lookie_ws.code-workspace` at the root in VS Code (**File → Open Workspace from File**; the title bar then shows `lookie_ws (Workspace)`). The Source Control view lists every git repository in the workspace, together with their submodules.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md).

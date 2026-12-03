@@ -1,0 +1,85 @@
+repositories:
+  control/kstone:
+    type: git
+    url: https://github.com/AgilexOpensource/kstone.git
+    version: a8d65709facfe1975c5055e81c3fc5f799fa8138
+  control/kstone_ros:
+    type: git
+    url: https://github.com/AgilexOpensource/kstone_ros.git
+    version: eb83869bf261dd623880abe41f807038ea7009ed
+  description/convert_meshes_to_glb:
+    type: git
+    url: git@github.com:AgilexOpensource/convert_meshes_to_glb.git
+    version: 0.2.0
+  description/lookie_description:
+    type: git
+    url: git@github.com:AgilexOpensource/lookie_description.git
+    version: 3abbd02a607a0f7de4a4e3aa7f6fbccc155c54b0
+  drivers/actuator/fold_ros:
+    type: git
+    url: https://github.com/AgilexOpensource/fold_ros.git
+    version: 64777b63d7303411096a130c6f5bb9f69c077d6f
+  drivers/actuator/head_ros:
+    type: git
+    url: https://github.com/AgilexOpensource/head_ros.git
+    version: dd0455012867488721e15373772b3c17780ef3a2
+  drivers/actuator/lift_ros:
+    type: git
+    url: https://github.com/AgilexOpensource/lift_ros.git
+    version: f66d0e19c3b50c976b4e9497e9869ce43869ce8c
+  drivers/arm/agx_arm_ros:
+    type: git
+    url: https://github.com/agilexrobotics/agx_arm_ros.git
+    version: 747d0722074d4cebc095d8d44f3ef68d2023ba6f
+  drivers/camera/camera-compress-ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/camera-compress-ros2.git
+    version: a79632eb122ce21d0db968b51c6e672eb42ceaaa
+  drivers/camera/camera_fisheye_ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/camera_fisheye_ros2.git
+    version: f210525a33465f073296cb12a92756b72fd9c806
+  drivers/camera/fisheye-manager:
+    type: git
+    url: git@github.com:AgilexOpensource/fisheye-manager.git
+    version: 5a8ff2ecdc5c250d1537815b74e1e7b3cae8a7c4
+  drivers/camera/realsense-manager:
+    type: git
+    url: git@github.com:AgilexOpensource/realsense-manager.git
+    version: 00694adf95c199e94a8082aa3006b34ad7b64db6
+  drivers/camera/realsense-ros:
+    type: git
+    url: https://github.com/realsenseai/realsense-ros.git
+    version: 4.56.4
+  drivers/chassis/lookie_neo_base:
+    type: git
+    url: https://github.com/AgilexOpensource/lookie_neo_base.git
+    version: e86a85e207d8effca51736c708ca6da0d15f8c64
+  drivers/chassis/lookie_trio_base:
+    type: git
+    url: https://github.com/AgilexOpensource/lookie_trio_base.git
+    version: a2043eaf59569f1247e77d95dd21e29a22a8f49e
+  drivers/chassis/ugv_sdk:
+    type: git
+    url: https://github.com/westonrobot/ugv_sdk.git
+    version: v0.10.0
+  drivers/imu/hi04_can_ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/hi04_can_ros2.git
+    version: 3eec92e87c472ab4537c03b524efab0ddee2b260
+  drivers/imu/hi04_serial_ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/hi04_serial_ros2.git
+    version: 0.2.0
+  platform/launch-control-ros2:
+    type: git
+    url: git@github.com:AgilexOpensource/launch-control-ros2.git
+    version: bc90f99c50ec6fa532e913656fac728de4a30deb
+  robot/lookie_ros:
+    type: git
+    url: https://github.com/AgilexOpensource/lookie_ros.git
+    version: 6b23a8a74cf468a48631f6793dd4ecb5ec41d6c0
+  teleop/xr_media_ros:
+    type: git
+    url: https://github.com/AgilexOpensource/xr_media_ros.git
+    version: 419e26584645ef9f0e05cb9379a9d1196290004f

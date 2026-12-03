@@ -1,0 +1,54 @@
+# lookie_ws
+
+[English](README.md)
+
+Lookie 整机 ROS 2 Humble 工作空间。`repos/` 中列出的仓库由 [vcstool](https://github.com/dirk-thomas/vcstool) 拉取到对应目录。
+
+## 快速开始
+
+```bash
+git clone https://github.com/AgilexOpensource/lookie_ws.git && cd lookie_ws
+vcs import --recursive src < repos/lookie.repos          # 开发：跟踪各仓库分支
+vcs import --recursive tools < repos/tools.repos        # 主机工具
+# vcs import --recursive src < repos/lookie.lock.repos   # 复现：锁定到发布版本
+# vcs import --recursive tools < repos/tools.lock.repos
+rosdep install --from-paths src --ignore-src -r -y
+pip3 install -r requirements.txt                        # Python SDK
+# pip3 install -r requirements.lock.txt                # 复现：锁定版本
+colcon build
+```
+
+## 目录结构
+
+```text
+lookie_ws/
+├── requirements.txt       pip 安装的 Python SDK；requirements.lock.txt 为锁定版本
+├── repos/                 vcstool 清单
+│   ├── lookie.repos       ROS 包仓库，开发用，跟踪分支，导入到 src/
+│   ├── lookie.lock.repos  同上，发布用，精确版本（自动生成）
+│   ├── tools.repos        主机工具仓库，导入到 tools/
+│   └── tools.lock.repos   同上，精确版本（自动生成）
+├── tools/                 主机运维脚本，非 ROS 包
+└── src/
+    ├── robot/             整机集成（与机型相关）
+    ├── description/       机器人模型及模型生成工具
+    ├── control/           控制算法
+    ├── navigation/        导航
+    ├── teleop/            遥操作
+    ├── drivers/           硬件驱动
+    │   ├── actuator/      头部、升降、折叠等关节执行器
+    │   ├── arm/           机械臂
+    │   ├── camera/        相机驱动、管理与压缩
+    │   ├── chassis/       底盘
+    │   └── imu/           IMU
+    ├── platform/          系统平台（进程管理、Web 面板）
+    └── data/              数据采集
+```
+
+## VS Code
+
+用 VS Code 打开根目录下的 `lookie_ws.code-workspace`（**File → Open Workspace from File**，标题栏显示 `lookie_ws (Workspace)` 即生效）。源代码管理面板会自动列出工作空间内的全部 git 仓库及其子模块。
+
+## 贡献
+
+请参考 [贡献指南](CONTRIBUTING.zh-CN.md)。

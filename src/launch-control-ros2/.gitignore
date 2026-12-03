@@ -1,8 +1,0 @@
-*.bin
-*.pyc
-*.pyo
-__pycache__/
-.idea/
-.vs/
-*.egg-info/
-bk/

@@ -63,16 +63,30 @@ rosbag2_*/
 
 # Runtime logs
 *.log
-__pycache__
-.vscode
 
-src/rosboard/bin/startup
+src/platform/rosboard/bin/startup
 
-src/lookie/devices/lookie_description/*
-!src/lookie/devices/lookie_description/.gitkeep
-src/lookie/devices/agx_arm_ros/*
-!src/lookie/devices/agx_arm_ros/.gitkeep
-src/lookie/devices/ugv_sdk/*
-!src/lookie/devices/ugv_sdk/.gitkeep
-src/lookie/devices/realsense-ros/*
-!src/lookie/devices/realsense-ros/.gitkeep
+# vcstool 管理的仓库（见 repos/lookie.repos、repos/tools.repos），不纳入本仓库
+/src/robot/lookie_ros/
+/src/description/lookie_description/
+/src/description/convert_meshes_to_glb/
+/src/control/kstone/
+/src/control/kstone_ros/
+/src/teleop/xr_media_ros/
+/src/drivers/actuator/head_ros/
+/src/drivers/actuator/lift_ros/
+/src/drivers/actuator/fold_ros/
+/src/drivers/arm/agx_arm_ros/
+/src/drivers/chassis/lookie_neo_base/
+/src/drivers/chassis/lookie_trio_base/
+/src/drivers/chassis/ugv_sdk/
+/src/drivers/camera/realsense-ros/
+/src/drivers/camera/fisheye-manager/
+/src/drivers/camera/realsense-manager/
+/src/drivers/camera/camera_fisheye_ros2/
+/src/drivers/camera/camera-compress-ros2/
+/src/drivers/imu/hi04_can_ros2/
+/src/drivers/imu/hi04_serial_ros2/
+/src/platform/launch-control-ros2/
+/tools/can_tools/
+/tools/set_cpu_performance/
