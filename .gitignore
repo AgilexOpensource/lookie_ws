@@ -87,6 +87,7 @@ src/platform/rosboard/bin/startup
 /src/drivers/camera/camera-compress-ros2/
 /src/drivers/imu/hi04_can_ros2/
 /src/drivers/imu/hi04_serial_ros2/
+/src/navigation/agx_3dnav_opensource/
 /src/platform/launch-control-ros2/
 /tools/can_tools/
 /tools/set_cpu_performance/

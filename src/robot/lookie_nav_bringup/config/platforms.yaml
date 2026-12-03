@@ -1,0 +1,28 @@
+# Lookie 平台表：按机型给出 agx_3dnav_bringup 需要的机器人参数。
+#
+# namespace         lookie_bringup 使用的机器人命名空间（话题前缀与 URDF frame 前缀）。
+# base_link_height  base_footprint -> base_link 的 z（取自 lookie_description 的 URDF）。
+# lidar_xyz         base_link -> livox_frame 的平移（同上）。
+# footprint         车体轮廓 [[x, y], ...]（base_footprint 下）。
+# nav2_params_file  agx_3dnav_bringup 的 Nav2 参数文件（nav2_diff.yaml 差速、nav2_omni.yaml 全向）。
+# 速度输出到 /<namespace>/navigation/cmd_vel（整机 twist_mux 的导航源）。
+# 速度上限用于 cmd_vel_bridge 的最终限幅，应略高于 Nav2 参数文件
+# 里 velocity_smoother 的 max_velocity（0.26 m/s、1.0 rad/s），只做安全兜底。
+
+trio:
+  namespace: trio
+  base_link_height: 0.19795
+  lidar_xyz: [0.186, 0.0, 0.016]
+  footprint: [[0.21, 0.195], [0.21, -0.195], [-0.21, -0.195], [-0.21, 0.195]]
+  nav2_params_file: nav2_diff.yaml
+  max_linear_velocity: 0.30
+  max_angular_velocity: 1.00
+
+neo:
+  namespace: neo
+  base_link_height: 0.035
+  lidar_xyz: [0.234, 0.0, 0.156]
+  footprint: [[0.21, 0.195], [0.21, -0.195], [-0.21, -0.195], [-0.21, 0.195]]
+  nav2_params_file: nav2_diff.yaml
+  max_linear_velocity: 0.30
+  max_angular_velocity: 1.00

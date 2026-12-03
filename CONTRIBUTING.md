@@ -41,7 +41,7 @@ Code may start in this repository and move to its own repository once it becomes
 
    ```bash
    git subtree split --prefix=<path> -b <name>
-   git push git@github.com:<owner>/<name>.git <name>:main
+   git push https://github.com/<owner>/<name>.git <name>:main
    git branch -D <name>
    ```
 
