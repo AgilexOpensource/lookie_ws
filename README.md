@@ -20,7 +20,7 @@ colcon build                                            # robot runs, delivery
 # colcon build --symlink-install                        # development only: rosboard will not start
 ```
 
-Build without `--symlink-install` for anything you run on the robot or deliver. `rosboard` rejects model files that are symbolic links resolving outside `LOOKIE_DESCRIPTION_PREFIX`; under a symlink install everything in `share/lookie_description` points back into `src/`, so it exits at startup with `ValueError: Resource symlink escapes modelRoot`. The same mode also links `lib/rosboard/startup` to a source file that lacks the execute bit, and `ros2 run rosboard startup` reports no executable. See [rosboard](src/platform/rosboard/README.md).
+Build without `--symlink-install` for anything you run on the robot or deliver. `rosboard` rejects model files that are symbolic links resolving outside `LOOKIE_DESCRIPTION_PREFIX`; under a symlink install everything in `share/lookie_description` points back into `src/`, so it exits at startup with `ValueError: Resource symlink escapes modelRoot`. The same mode also links `lib/rosboard/startup` to a source file that lacks the execute bit, and `ros2 run rosboard startup` reports no executable. See [rosboard](src/platform/rosboard-ros2/README.md).
 
 Navigation needs host packages that rosdep does not install (Livox-SDK2, ROBIN), see [agx_3dnav_opensource dependencies](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md).
 

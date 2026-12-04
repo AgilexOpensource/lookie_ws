@@ -64,8 +64,6 @@ rosbag2_*/
 # Runtime logs
 *.log
 
-src/platform/rosboard/bin/startup
-
 # vcstool 管理的仓库（见 repos/lookie.repos、repos/tools.repos），不纳入本仓库
 /src/robot/lookie_ros/
 /src/description/lookie_description/
@@ -89,5 +87,6 @@ src/platform/rosboard/bin/startup
 /src/drivers/imu/hi04_serial_ros2/
 /src/navigation/agx_3dnav_opensource/
 /src/platform/launch-control-ros2/
+/src/platform/rosboard-ros2/
 /tools/can_tools/
 /tools/set_cpu_performance/
