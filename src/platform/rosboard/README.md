@@ -36,7 +36,9 @@ It reads `~/.rosboard.yaml`; [config/.rosboard.yaml](config/.rosboard.yaml) is t
 | Variable | Value |
 | --- | --- |
 | `LOOKIE_MODEL` | model profile key, e.g. `lookie__pf-lookie_trio_r01__ee-agx_gripper_r01` |
-| `LOOKIE_DESCRIPTION_PREFIX` | `ros2 pkg prefix --share lookie_description` |
+| `LOOKIE_DESCRIPTION_PREFIX` | `$(ros2 pkg prefix lookie_description)/share` |
 | `AGX_ROSBOARD_PREFIX` | `ros2 pkg prefix --share rosboard` |
 
 [config/robo_profiles.yaml](config/robo_profiles.yaml) maps each `LOOKIE_MODEL` to its model and channel set, [config/ros_services.yaml](config/ros_services.yaml) defines the service buttons. The dashboard serves on `0.0.0.0:8888`.
+
+`modelRoot` is the share directory that *contains* the description package directory, not the package directory itself: the URDF references `package://lookie_description/urdf/meshes/x.glb` and the browser asks for `/models/lookie_description/urdf/meshes/x.glb`, which rosboard opens as `<modelRoot>/lookie_description/urdf/meshes/x.glb`. Point it one level too deep and the page loads with every mesh returning 404, so the 3D view stays empty.
