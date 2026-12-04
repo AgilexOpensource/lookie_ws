@@ -71,12 +71,12 @@ devices:
           robot:
             # 相对 .rosboard.yaml 的 modelRoot。本行假定 modelRoot 是 robo_description 的上一级。
             # 拼成 /models/robo_description/urdf/A.urdf 后加载 URDF 文本。这一步不查 packages。
-            urdf: urdf/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_glb.urdf
+            urdf: lookie_description/urdf/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_glb.urdf
             # 只翻译 URDF 里的 package://包名/...。左边是包名，右边是该包相对 modelRoot 的目录。
             # 左边与 package://robo_description 比较；右边接到 modelRoot 后面。
             # package://robo_description/meshes/xx 落到 modelRoot/robo_description/meshes/xx。
             # modelRoot 已是该包所在目录时，右边写 .，urdf 写 urdf/文件名.urdf。
-            packages: {lookie_description: .}
+            packages: {lookie_description: lookie_description}
   # 升降柱低配,Revo2
   lookie__pf-lookie_neo_r01__ee-revo2std_r01:
     actions: []
@@ -89,7 +89,7 @@ devices:
         joint_map: *torso_joints
         resources:
           robot: 
-            urdf: urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01_glb.urdf
+            urdf: lookie_description/urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01_glb.urdf
             packages: {lookie_description: lookie_description}
   # 三折叠高配,Revo2
   lookie__pf-lookie_trio_r01__ee-revo2std_r01:
@@ -103,7 +103,7 @@ devices:
         joint_map: *torso_joints
         resources:
           robot: 
-            urdf: urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01_glb.urdf
+            urdf: lookie_description/urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01_glb.urdf
             packages: {lookie_description: lookie_description}
   # 三折叠高配,AGX夹爪
   lookie__pf-lookie_trio_r01__ee-agx_gripper_r01:
@@ -117,6 +117,6 @@ devices:
         joint_map: *torso_joints
         resources:
           robot: 
-            urdf: urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_glb.urdf
+            urdf: lookie_description/urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_glb.urdf
             packages: {lookie_description: lookie_description}
 
