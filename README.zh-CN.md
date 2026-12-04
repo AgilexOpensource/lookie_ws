@@ -16,8 +16,11 @@ rosdep install --from-paths src --ignore-src -r -y \
   --skip-keys "warehouse_ros_mongo xr_media"
 pip3 install -r requirements.txt                        # Python SDK
 # pip3 install -r requirements.lock.txt                # 复现：锁定版本
-colcon build --symlink-install
+colcon build                                            # 整机运行、交付
+# colcon build --symlink-install                        # 仅开发：rosboard 无法启动
 ```
+
+整机运行和交付用不带 `--symlink-install` 的编译。`rosboard` 会校验模型文件不得是逃出 `LOOKIE_DESCRIPTION_PREFIX` 的符号链接，符号链接安装下 `share/lookie_description` 全部指回 `src/`，启动即 `ValueError: Resource symlink escapes modelRoot`；同一模式下 `lib/rosboard/startup` 也链接到未置执行位的源文件，`ros2 run rosboard startup` 报找不到可执行文件。细节见 [rosboard](src/platform/rosboard/README.md)。
 
 导航还需要 rosdep 装不到的主机侧依赖（Livox-SDK2、ROBIN），见 [agx_3dnav_opensource 依赖](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md)。
 
