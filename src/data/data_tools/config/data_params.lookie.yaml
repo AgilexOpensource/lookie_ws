@@ -1,0 +1,60 @@
+/**:
+  ros__parameters:
+    dataInfo:
+
+      camera:
+        color:
+          checkFrameRate: 25
+          names: ['head', 'headCompress', 'fisheye', 'left', 'leftCompress', 'right', 'rightCompress', 'torso', 'torsoCompress']
+          topics: 
+            - '/camera_head/color/image_rect_raw'
+            - '/camera_fisheye/color/image_raw'
+            - '/camera_left/color/image_rect_raw'
+            - '/camera_right/color/image_rect_raw'
+            - '/camera_torso/color/image_rect_raw'
+          compressSuffix:
+            /camera_head/color/image_rect_raw: vaapi_compress
+            /camera_fisheye/color/image_raw: camera_compress
+            /camera_left/color/image_rect_raw: vaapi_compress
+            /camera_right/color/image_rect_raw: vaapi_compress
+            /camera_torso/color/image_rect_raw: vaapi_compress
+        depth:
+          checkFrameRate: 25
+          names: ['head', 'left', 'right', 'torso']
+          topics: 
+            - '/camera_head/agligned_depth_to_color/image_raw'
+            - '/camera_left/agligned_depth_to_color/image_raw'
+            - '/camera_right/agligned_depth_to_color/image_raw'
+            - '/camera_torso/agligned_depth_to_color/image_raw'
+          compressSuffix:
+            /camera_head/agligned_depth_to_color/image_raw: depth_rvl_compress
+            /camera_left/agligned_depth_to_color/image_raw: depth_rvl_compress
+            /camera_right/agligned_depth_to_color/image_raw: depth_rvl_compress
+            /camera_torso/agligned_depth_to_color/image_raw: depth_rvl_compress
+      arm:
+        # jointState:
+        #   checkFrameRate: 100
+        #   names: ['headFeedback', 'headControl', 'leftArmFeedback', 'leftArmControl', 'rightArmFeedback', 'rightArmControl', 'torsoFeedback', 'torsoControl']
+        #   topics: ['/head/feedback/joint_states', '/head/control/joint_states', '/left_arm/feedback/joint_states', '/left_arm/control/joint_states', '/right_arm/feedback/joint_states', '/right_arm/control/joint_states', '/torso/feedback/joint_states', '/torso/control/joint_states']
+        jointState:
+          checkFrameRate: 5
+          names:
+          - body_joint
+          topics:
+          - /robo/feedback/joint_states
+      imu:
+        9axis:
+          checkFrameRate: 100
+          names: ['head', 'base']
+          topics: ['/imu_head', '/imu_base']
+
+      robotBase:
+        odometry:
+          checkFrameRate: 25
+          names: ['base']
+          topics: ['/odom']
+        velocity:
+          checkFrameRate: 50
+          names: ['base']
+          topics: ['/cmd_vel']
+          msgType: ['twist']   # wheel_arm 的 /cmd_vel 是无 header 的 geometry_msgs::Twist (缺省 twiststamped)

@@ -1,0 +1,13 @@
+[Unit]
+Description="record data start"
+After=network.target
+#Requires=network.target
+#After=rc-local.service nss-user-lookup.target
+
+[Service]
+Type=simple
+ExecStart=/home/agilex/ros2_ws/install/data_tools/share/data_tools/shell/run.sh
+Restart=1
+
+[Install]
+WantedBy=multi-user.target

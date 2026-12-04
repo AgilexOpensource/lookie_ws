@@ -1,0 +1,5 @@
+bool start
+bool end
+---
+bool success
+string message

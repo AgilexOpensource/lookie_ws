@@ -1,0 +1,70 @@
+dataInfo:
+  arm:
+    jointState:
+      checkFrameRate: 180
+      names:
+      - masterLeft
+      - masterRight
+      - puppetLeft
+      - puppetRight
+      topics:
+      - /master/joint_left
+      - /master/joint_right
+      - /puppet/joint_left
+      - /puppet/joint_right
+  camera:
+    color:
+      checkFrameRate: 25
+      configTopics:
+      - /camera_l/color/camera_info
+      - /camera_f/color/camera_info
+      - /camera_r/color/camera_info
+      - /camera_fl/color/camera_info
+      metadataTopics:
+      - /camera_l/color/metadata
+      - /camera_f/color/metadata
+      - /camera_r/color/metadata
+      - /camera_fl/color/metadata
+      names:
+      - left
+      - front
+      - right
+      - fl
+      parentFrames:
+      - camera_l_link
+      - camera_f_link
+      - camera_r_link
+      - temp
+      topics:
+      - /camera_l/color/image_raw
+      - /camera_f/color/image_raw
+      - /camera_r/color/image_raw
+      - /camera_fl/color/image_raw
+    depth:
+      checkFrameRate: 0
+      configTopics: []
+      names: []
+      parentFrames: []
+      topics: []
+  localization:
+    pose:
+      checkFrameRate: 180
+      names:
+      - puppetLeft
+      - puppetRight
+      topics:
+      - /puppet/end_pose_left
+      - /puppet/end_pose_right
+  transform:
+    tf:
+      checkFrameRate: 8
+      names:
+      - transform
+      topics:
+      - /tf
+    tf_static:
+      checkFrameRate: 0
+      names:
+      - transform
+      topics:
+      - /tf_static
