@@ -4,7 +4,7 @@
 # 左侧标题用 label；订阅和查看器按 topic 查找，不按 id。
 schema_version: 1
 devices:
-  # 升降柱低配
+  # 升降柱低配,AGX夹爪
   lookie__pf-lookie_neo_r01__ee-agx_gripper_r01:
     actions:
       # 同一台设备的 actions 内不能重复。点击后用它向后端标识按钮，菜单上不显示。
@@ -40,7 +40,6 @@ devices:
     models:
       - id: lookie_neo
         viewer: joint-state
-        # TODO 需要灵活加前缀
         topic: /neo/driver/feedback/joint_states
         msg_type: sensor_msgs/msg/JointState
         label: {zh-CN: lookie_neo, en: lookie_neo}
@@ -78,7 +77,21 @@ devices:
             # package://robo_description/meshes/xx 落到 modelRoot/robo_description/meshes/xx。
             # modelRoot 已是该包所在目录时，右边写 .，urdf 写 urdf/文件名.urdf。
             packages: {lookie_description: .}
-  # 三折叠高配
+  # 升降柱低配,Revo2
+  lookie__pf-lookie_neo_r01__ee-revo2std_r01:
+    actions: []
+    models:
+      - id: lookie_neo
+        viewer: joint-state
+        topic: /neo/driver/feedback/joint_states
+        msg_type: sensor_msgs/msg/JointState
+        label: {zh-CN: lookie_neo, en: lookie_neo}
+        joint_map: *torso_joints
+        resources:
+          robot: 
+            urdf: urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01_glb.urdf
+            packages: {lookie_description: lookie_description}
+  # 三折叠高配,Revo2
   lookie__pf-lookie_trio_r01__ee-revo2std_r01:
     actions: []
     models:
@@ -92,3 +105,18 @@ devices:
           robot: 
             urdf: urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01_glb.urdf
             packages: {lookie_description: lookie_description}
+  # 三折叠高配,AGX夹爪
+  lookie__pf-lookie_trio_r01__ee-agx_gripper_r01:
+    actions: []
+    models:
+      - id: lookie_trio
+        viewer: joint-state
+        topic: /trio/driver/feedback/joint_states
+        msg_type: sensor_msgs/msg/JointState
+        label: {zh-CN: lookie_trio, en: lookie_trio}
+        joint_map: *torso_joints
+        resources:
+          robot: 
+            urdf: urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_glb.urdf
+            packages: {lookie_description: lookie_description}
+
