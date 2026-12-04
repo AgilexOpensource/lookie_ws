@@ -4,7 +4,7 @@
 
 ## Where code goes
 
-- Tied to this workspace: put it in the matching category directory and commit it with this repository. Example: `src/drivers/camera/camera_bringup`, which starts the cameras of this robot.
+- Tied to this workspace: commit it with this repository. `src/robot/` is the suggested home for integration code, not a requirement. Example: `src/robot/imu_bringup`, which starts this robot's IMUs with its CAN interface names and serial port.
 - Reusable by other projects: keep it in its own repository and add it to a list (see below). Example: `src/drivers/camera/realsense-ros`, the RealSense camera driver used by many robots.
 
 Code may start in this repository and move to its own repository once it becomes reusable (see [Move code to its own repository](#move-code-to-its-own-repository)).

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>imu_bringup</name>
+  <version>0.1.0</version>
+  <description>
+    Chassis IMU on CAN and head IMU on the serial port, launched with this robot's wiring,
+    frame and namespace layout; the driver packages keep their generic defaults.
+  </description>
+  <maintainer email="1506289682@qq.com">jack</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>hi04_ros</exec_depend>
+  <exec_depend>hipnuc_imu</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
