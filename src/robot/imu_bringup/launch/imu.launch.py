@@ -1,7 +1,9 @@
-"""Launch the chassis IMU (CAN) and the head IMU (serial) in their module namespaces.
+"""Launch the chassis IMU (CAN) and the head IMU (serial) under their own namespaces.
 
-The driver launch files do not expose a namespace argument, so both nodes are started
-directly here with a bringup-owned parameter file. Run with no arguments to start both.
+Each IMU owns a root-level namespace (`/imu_chassis`, `/imu_head`) so consumers can
+subscribe to a fixed sensor topic that does not move with the robot namespace. The driver
+launch files do not expose a namespace argument, so both nodes are started directly here
+with a bringup-owned parameter file. Run with no arguments to start both.
 """
 import os
 
@@ -13,8 +15,8 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 # Keeps the driver node names intact so parameter roots stay predictable.
-CHASSIS_MODULE = "chassis"
-HEAD_MODULE = "head"
+CHASSIS_NAMESPACE = "imu_chassis"
+HEAD_NAMESPACE = "imu_head"
 
 
 def _default_params(name):
@@ -22,7 +24,8 @@ def _default_params(name):
 
 
 def generate_launch_description():
-    namespace = LaunchConfiguration("namespace")
+    chassis_namespace = LaunchConfiguration("chassis_namespace")
+    head_namespace = LaunchConfiguration("head_namespace")
     chassis = LaunchConfiguration("chassis")
     head = LaunchConfiguration("head")
     chassis_params = LaunchConfiguration("chassis_params")
@@ -30,9 +33,14 @@ def generate_launch_description():
 
     declared_args = [
         DeclareLaunchArgument(
-            "namespace",
-            default_value="lookie",
-            description="Robot namespace; each IMU becomes <namespace>/driver/<module>.",
+            "chassis_namespace",
+            default_value=CHASSIS_NAMESPACE,
+            description="Namespace of the chassis IMU topics, e.g. imu_chassis/*.",
+        ),
+        DeclareLaunchArgument(
+            "head_namespace",
+            default_value=HEAD_NAMESPACE,
+            description="Namespace of the head IMU topics, e.g. imu_head/*.",
         ),
         DeclareLaunchArgument(
             "chassis", default_value="true", description="Start the chassis IMU on CAN."
@@ -56,7 +64,7 @@ def generate_launch_description():
         package="hi04_ros",
         executable="hi04_node",
         name="hi04_node",
-        namespace=[namespace, "/driver/", CHASSIS_MODULE],
+        namespace=chassis_namespace,
         parameters=[chassis_params],
         output="screen",
         condition=IfCondition(chassis),
@@ -66,7 +74,7 @@ def generate_launch_description():
         package="hipnuc_imu",
         executable="talker",
         name="IMU_publisher",
-        namespace=[namespace, "/driver/", HEAD_MODULE],
+        namespace=head_namespace,
         parameters=[head_params],
         output="screen",
         emulate_tty=True,

@@ -8,7 +8,7 @@
     # The URDF has no imu_head_link yet; see README before changing this to a head_* frame.
     frame_id: "imu_head"
     imu_switch: TRUE
-    imu_topic: "imu"  # Relative: resolves to <namespace>/driver/head/imu
+    imu_topic: "imu"  # Relative: resolves to /imu_head/imu
     euler_switch: TRUE
     euler_topic: "euler_deg"
     magnetic_switch: FALSE

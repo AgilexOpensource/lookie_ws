@@ -13,7 +13,7 @@
     publish_imu: true
     publish_tf: false  # The URDF already defines imu_link; do not publish a competing TF.
     tf_parent_frame: "world"
-    # Relative names resolve to <namespace>/driver/chassis/<name>.
+    # Relative names resolve to <chassis_namespace>/<name>, by default /imu_chassis/*.
     acceleration_topic: "acceleration_mg"
     angular_velocity_topic: "angular_velocity_dps"
     euler_topic: "euler_deg"

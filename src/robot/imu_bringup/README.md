@@ -13,9 +13,9 @@ The driver packages keep their upstream defaults; everything machine specific li
 ## Usage
 
 ```bash
-ros2 launch imu_bringup imu.launch.py            # both IMUs under /lookie/driver/*
+ros2 launch imu_bringup imu.launch.py                  # both IMUs: /imu_chassis/*, /imu_head/*
 ros2 launch imu_bringup imu.launch.py chassis:=false   # head IMU only
-ros2 launch imu_bringup imu.launch.py namespace:=lookie_trio
+ros2 launch imu_bringup imu.launch.py head_namespace:=trio/imu_head   # prefix for multi-robot
 ```
 
 Both nodes are started directly rather than through the driver launch files, because neither
@@ -23,12 +23,12 @@ driver launch exposes a `namespace` argument.
 
 ## Topics
 
-Everything is published under `<namespace>/driver/<module>/`:
+Each IMU owns a root-level namespace, independent of the robot namespace:
 
 | Module | Topics |
 | --- | --- |
-| `chassis` | `imu`, `quaternion`, `euler_deg`, `acceleration_mg`, `angular_velocity_dps`, `pressure`, `inclinometer_deg` |
-| `head` | `imu`, `euler_deg`, `session_valid`, `yaw_reset_applied` (plus `magnetic` / `temperature` / `pressure` when enabled) |
+| `imu_chassis` | `/imu_chassis/imu`, `quaternion`, `euler_deg`, `acceleration_mg`, `angular_velocity_dps`, `pressure`, `inclinometer_deg` |
+| `imu_head` | `/imu_head/imu`, `euler_deg`, `session_valid`, `yaw_reset_applied` (plus `magnetic` / `temperature` / `pressure` when enabled) |
 
 ## Prerequisites
 
