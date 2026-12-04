@@ -93,6 +93,9 @@ devices:
             packages: {lookie_description: lookie_description}
   # 三折叠高配,Revo2
   lookie__pf-lookie_trio_r01__ee-revo2std_r01:
+    # 功能区一次露出的最大条目数，与 actions 同级。不写时为 6，小于 1 时按 1。
+    # 多出来的条目不撑高菜单，用滚轮或手指在菜单内滑动。
+    actions_max_num: 12
     actions: []
     models:
       - id: lookie_trio
@@ -107,7 +110,33 @@ devices:
             packages: {lookie_description: lookie_description}
   # 三折叠高配,AGX夹爪
   lookie__pf-lookie_trio_r01__ee-agx_gripper_r01:
-    actions: []
+    # 功能区一次露出的最大条目数，与 actions 同级。不写时为 6，小于 1 时按 1。
+    # 多出来的条目不撑高菜单，用滚轮或手指在菜单内滑动。
+    actions_max_num: 12
+    actions: 
+      - {id: can_health_restart_ac, label: {zh-CN: can 状态/重启, en: CAN Status / Restart}, handler: ros_launch, confirm: true, launch_id: can_health, operation: restart, ignore_launch_status: false}
+      - {id: restart_camera_ac, label: {zh-CN: 相机重启, en: Restart Camera}, handler: ros_launch, confirm: true, launch_id: start_camera, operation: restart, ignore_launch_status: true}
+      - {id: restart_imu_ac, label: {zh-CN: IMU 重启, en: Restart IMU}, handler: ros_launch, confirm: true, launch_id: start_imu, operation: restart, ignore_launch_status: true}
+      - {id: start_drivers_ac, label: {zh-CN: 驱动进程启动, en: Start Drivers}, handler: ros_launch, confirm: true, launch_id: start_drivers, operation: start, ignore_launch_status: true}
+      - {id: stop_drivers_ac, label: {zh-CN: 驱动进程关闭, en: Stop Drivers}, handler: ros_launch, confirm: true, launch_id: start_drivers, operation: stop, ignore_launch_status: true}
+      #- {id: restart_drivers_ac, label: {zh-CN: 驱动进程重启, en: Restart Drivers}, handler: ros_launch, confirm: true, launch_id: start_drivers, operation: restart, ignore_launch_status: true}
+      - {id: start_control_ac, label: {zh-CN: 控制进程启动, en: Start Control}, handler: ros_launch, confirm: true, launch_id: start_control, operation: start, ignore_launch_status: true}
+      - {id: stop_control_ac, label: {zh-CN: 控制进程关闭, en: Stop Control}, handler: ros_launch, confirm: true, launch_id: start_control, operation: stop, ignore_launch_status: true}
+      - {id: start_teleop_ac, label: {zh-CN: 遥操进程启动, en: Start Teleop}, handler: ros_launch, confirm: true, launch_id: start_teleop, operation: start, ignore_launch_status: true}
+      - {id: stop_teleop_ac, label: {zh-CN: 遥操进程关闭, en: Stop Teleop}, handler: ros_launch, confirm: true, launch_id: start_teleop, operation: stop, ignore_launch_status: true}
+      - {id: home_ac, label: {zh-CN: 回零, en: Home}, handler: ros_launch, confirm: true, launch_id: home, operation: start, ignore_launch_status: true}
+      - {id: home_cancel_ac, label: {zh-CN: 取消回零, en: Cancel Home}, handler: ros_launch, confirm: true, launch_id: home_cancel, operation: start, ignore_launch_status: true}
+      - {id: head_imu_reset_yaw_ac, label: {zh-CN: 头部 IMU 重置 YAW, en: Reset Head IMU Yaw}, handler: ros_launch, confirm: true, launch_id: reset_head_imu_yaw, operation: start, ignore_launch_status: true}
+      - {id: paused_control_ac, label: {zh-CN: 暂停控制, en: Pause Control}, handler: ros_launch, confirm: true, launch_id: paused_control, operation: start, ignore_launch_status: true}
+      - {id: restore_control_ac, label: {zh-CN: 恢复控制, en: Restore Control}, handler: ros_launch, confirm: true, launch_id: restore_control, operation: start, ignore_launch_status: true}
+      - {id: enable_head_ac, label: {zh-CN: 使能头部, en: Enable Head}, handler: ros_launch, confirm: true, launch_id: enable_head, operation: start, ignore_launch_status: true}
+      - {id: enable_torso_ac, label: {zh-CN: 使能躯干, en: Enable Torso}, handler: ros_launch, confirm: true, launch_id: enable_torso, operation: start, ignore_launch_status: true}
+      - {id: enable_left_arm_ac, label: {zh-CN: 使能左臂, en: Enable Left Arm}, handler: ros_launch, confirm: true, launch_id: enable_left_arm, operation: start, ignore_launch_status: true}
+      - {id: enable_right_arm_ac, label: {zh-CN: 使能右臂, en: Enable Right Arm}, handler: ros_launch, confirm: true, launch_id: enable_right_arm, operation: start, ignore_launch_status: true}
+      - {id: disable_head_ac, label: {zh-CN: 失能头部, en: Disable Head}, handler: ros_launch, confirm: true, launch_id: disable_head, operation: start, ignore_launch_status: true}
+      - {id: disable_torso_ac, label: {zh-CN: 失能躯干, en: Disable Torso}, handler: ros_launch, confirm: true, launch_id: disable_torso, operation: start, ignore_launch_status: true}
+      - {id: disable_left_arm_ac, label: {zh-CN: 失能左臂, en: Disable Left Arm}, handler: ros_launch, confirm: true, launch_id: disable_left_arm, operation: start, ignore_launch_status: true}
+      - {id: disable_right_arm_ac, label: {zh-CN: 失能右臂, en: Disable Right Arm}, handler: ros_launch, confirm: true, launch_id: disable_right_arm, operation: start, ignore_launch_status: true}
     models:
       - id: lookie_trio
         viewer: joint-state
@@ -119,4 +148,3 @@ devices:
           robot: 
             urdf: lookie_description/urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_glb.urdf
             packages: {lookie_description: lookie_description}
-

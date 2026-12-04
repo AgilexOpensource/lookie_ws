@@ -6,7 +6,7 @@ repositories:
   control/kstone_ros:
     type: git
     url: https://github.com/AgilexOpensource/kstone_ros.git
-    version: eb83869bf261dd623880abe41f807038ea7009ed
+    version: c6f379c462321a83e58d6d87df0dede68f503aa1
   description/convert_meshes_to_glb:
     type: git
     url: https://github.com/AgilexOpensource/convert_meshes_to_glb.git
@@ -70,7 +70,7 @@ repositories:
   drivers/imu/hi04_serial_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_serial_ros2.git
-    version: 0.2.0
+    version: 0936b61d4773a721dc901e928599ba387abc3d20
   navigation/agx_3dnav_opensource:
     type: git
     url: https://github.com/AgilexOpensource/agx_3dnav_opensource.git
@@ -78,11 +78,11 @@ repositories:
   platform/launch-control-ros2:
     type: git
     url: https://github.com/AgilexOpensource/launch-control-ros2.git
-    version: bc90f99c50ec6fa532e913656fac728de4a30deb
+    version: ccccb1d1b13136358431d727027c5829caa090a4
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
-    version: 2bb4fbd442d4a59f84aa9bb09ab96cda39a09e99
+    version: 03e6a2b2903c4e8b5ea10be5576d50268e2e3fce
   teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
