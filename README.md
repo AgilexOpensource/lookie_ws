@@ -12,11 +12,14 @@ vcs import --recursive src < repos/lookie.repos          # development: follow e
 vcs import --recursive tools < repos/tools.repos        # host tools
 # vcs import --recursive src < repos/lookie.lock.repos   # reproduce: exact release versions
 # vcs import --recursive tools < repos/tools.lock.repos
-rosdep install --from-paths src --ignore-src -r -y
+rosdep install --from-paths src --ignore-src -r -y \
+  --skip-keys "warehouse_ros_mongo xr_media"
 pip3 install -r requirements.txt                        # Python SDKs
 # pip3 install -r requirements.lock.txt                # reproduce: exact versions
-colcon build
+colcon build --symlink-install
 ```
+
+Navigation needs host packages that rosdep does not install (Livox-SDK2, ROBIN), see [agx_3dnav_opensource dependencies](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md).
 
 ## Layout
 

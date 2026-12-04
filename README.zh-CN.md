@@ -12,11 +12,14 @@ vcs import --recursive src < repos/lookie.repos          # 开发：跟踪各仓
 vcs import --recursive tools < repos/tools.repos        # 主机工具
 # vcs import --recursive src < repos/lookie.lock.repos   # 复现：锁定到发布版本
 # vcs import --recursive tools < repos/tools.lock.repos
-rosdep install --from-paths src --ignore-src -r -y
+rosdep install --from-paths src --ignore-src -r -y \
+  --skip-keys "warehouse_ros_mongo xr_media"
 pip3 install -r requirements.txt                        # Python SDK
 # pip3 install -r requirements.lock.txt                # 复现：锁定版本
-colcon build
+colcon build --symlink-install
 ```
+
+导航还需要 rosdep 装不到的主机侧依赖（Livox-SDK2、ROBIN），见 [agx_3dnav_opensource 依赖](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md)。
 
 ## 目录结构
 

@@ -18,7 +18,7 @@ repositories:
   drivers/actuator/fold_ros:
     type: git
     url: https://github.com/AgilexOpensource/fold_ros.git
-    version: 64777b63d7303411096a130c6f5bb9f69c077d6f
+    version: b2f9bcdfffcf14bc6c18ee0fcc410116d83de644
   drivers/actuator/head_ros:
     type: git
     url: https://github.com/AgilexOpensource/head_ros.git
@@ -34,7 +34,7 @@ repositories:
   drivers/camera/camera-compress-ros2:
     type: git
     url: https://github.com/AgilexOpensource/camera-compress-ros2.git
-    version: a79632eb122ce21d0db968b51c6e672eb42ceaaa
+    version: a1375750960c29fd45f65b39e1da4f4965f4f825
   drivers/camera/camera_fisheye_ros2:
     type: git
     url: https://github.com/AgilexOpensource/camera_fisheye_ros2.git
@@ -66,7 +66,7 @@ repositories:
   drivers/imu/hi04_can_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_can_ros2.git
-    version: 3eec92e87c472ab4537c03b524efab0ddee2b260
+    version: 0df11df803e35ddfa7ff99c02fe59465b2ab0124
   drivers/imu/hi04_serial_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_serial_ros2.git
@@ -74,7 +74,7 @@ repositories:
   navigation/agx_3dnav_opensource:
     type: git
     url: https://github.com/AgilexOpensource/agx_3dnav_opensource.git
-    version: c99d80c1000bfa290f95d50d73955ecdb6f31a21
+    version: 3a7a4250fcf889a59c0b0307dddb5937c9e09d70
   platform/launch-control-ros2:
     type: git
     url: https://github.com/AgilexOpensource/launch-control-ros2.git
@@ -82,7 +82,7 @@ repositories:
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
-    version: c0decbd07b1feb1635be34aa4fc9d9b466ab880e
+    version: 2bb4fbd442d4a59f84aa9bb09ab96cda39a09e99
   teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
