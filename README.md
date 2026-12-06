@@ -22,6 +22,8 @@ colcon build                                            # robot runs, delivery
 
 Build without `--symlink-install` for anything you run on the robot or deliver. `rosboard` rejects model files that are symbolic links resolving outside `LOOKIE_DESCRIPTION_PREFIX`; under a symlink install everything in `share/lookie_description` points back into `src/`, so it exits at startup with `ValueError: Resource symlink escapes modelRoot`. The same mode also links `lib/rosboard/startup` to a source file that lacks the execute bit, and `ros2 run rosboard startup` reports no executable. See [rosboard](src/platform/rosboard-ros2/README.md).
 
+pip does not replace a git dependency when only its pinned commit changes and the package version stays the same; `pip install -r` reports it as already satisfied. After a lock file moves a git package (`xr_media`, `pyAgxArm`, `agx_motor_sdk`) to a new commit, reinstall that package, for example `pip3 install --force-reinstall --no-deps "xr_media @ git+https://github.com/AgilexOpensource/xr_media.git@<commit>"`, then restart the nodes that use it.
+
 Navigation needs host packages that rosdep does not install (Livox-SDK2, ROBIN), see [agx_3dnav_opensource dependencies](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md).
 
 On the robot, raise the kernel UDP receive buffer cap once after the first build. Without it, `xr_media_node` drops most frames of raw image topics it receives with Best Effort over UDP. Root is needed, so the build does not do it:
