@@ -24,6 +24,15 @@ colcon build                                            # 整机运行、交付
 
 导航还需要 rosdep 装不到的主机侧依赖（Livox-SDK2、ROBIN），见 [agx_3dnav_opensource 依赖](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md)。
 
+整机首次编译后需提高一次内核 UDP 接收缓冲上限。不装时，`xr_media_node` 经 UDP 以 Best Effort 接收的原始图像话题会丢掉大部分帧。该步骤需要 root，编译不会代做：
+
+```bash
+sudo cp install/xr_media_ros/share/xr_media_ros/config/60-xr-media-udp.conf /etc/sysctl.d/
+sudo sysctl --system                                    # 检查：sysctl net.core.rmem_max 输出 31104000
+```
+
+见 [xr_media_ros Fast DDS 图像传输](src/teleop/xr_media_ros/docs/GUIDE.zh-CN.md#进阶fast-dds-图像传输)。
+
 ## 目录结构
 
 ```text

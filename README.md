@@ -24,6 +24,15 @@ Build without `--symlink-install` for anything you run on the robot or deliver. 
 
 Navigation needs host packages that rosdep does not install (Livox-SDK2, ROBIN), see [agx_3dnav_opensource dependencies](https://github.com/AgilexOpensource/agx_3dnav_opensource/blob/main/docs/DEPENDENCIES.md).
 
+On the robot, raise the kernel UDP receive buffer cap once after the first build. Without it, `xr_media_node` drops most frames of raw image topics it receives with Best Effort over UDP. Root is needed, so the build does not do it:
+
+```bash
+sudo cp install/xr_media_ros/share/xr_media_ros/config/60-xr-media-udp.conf /etc/sysctl.d/
+sudo sysctl --system                                    # check: sysctl net.core.rmem_max prints 31104000
+```
+
+See [xr_media_ros Fast DDS image transport](src/teleop/xr_media_ros/docs/GUIDE.md#advanced-fast-dds-image-transport).
+
 ## Layout
 
 ```text
