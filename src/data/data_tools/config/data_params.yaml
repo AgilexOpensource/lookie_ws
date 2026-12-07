@@ -38,16 +38,35 @@ dataInfo:
         /camera_right/aligned_depth_to_color/image_raw: depth_rvl_compress
         /camera_torso/aligned_depth_to_color/image_raw: depth_rvl_compress
   arm:
-    # jointState:
-    #   checkFrameRate: 100
-    #   names: ['headFeedback', 'headControl', 'leftArmFeedback', 'leftArmControl', 'rightArmFeedback', 'rightArmControl', 'torsoFeedback', 'torsoControl']
-    #   topics: ['/head/feedback/joint_states', '/head/control/joint_states', '/left_arm/feedback/joint_states', '/left_arm/control/joint_states', '/right_arm/feedback/joint_states', '/right_arm/control/joint_states', '/torso/feedback/joint_states', '/torso/control/joint_states']
+    # 默认只订阅汇合后的 /lookie/driver/feedback/joint_states。
+    # 头、腰和各臂单独的 joint_states 写在下面并注释掉。去掉一行 names 和对应一行 topics 前面的 #，即可同时订阅。
+    # names 与 topics 按顺序一一对应，不要只取消其中一边。
+    # 录制程序只把第一层键 arm 认成 sensor_msgs/msg/JointState，jointState 只是分组名。
+    # 这些话题都要留在 arm 下。另开 head 或 torso 段没有对应类型，订阅会失败。
+    # 同一段共用一个 checkFrameRate。汇合话题和头、腰、臂的反馈都是 50 Hz，这里的 45 是它们共用的检查阈值。
+    # control/joint_states 只在有控制指令时发布，没有固定 50 Hz。取消这些行的注释后，空闲时仍按 45 Hz 检查，会被判失败。
     jointState:
       checkFrameRate: 45
       names:
       - body_joint
+      # - head_feedback
+      # - head_control
+      # - torso_feedback
+      # - torso_control
+      # - left_arm_feedback
+      # - left_arm_control
+      # - right_arm_feedback
+      # - right_arm_control
       topics:
       - /lookie/driver/feedback/joint_states
+      # - /lookie/driver/head/feedback/joint_states
+      # - /lookie/driver/head/control/joint_states
+      # - /lookie/driver/torso/feedback/joint_states
+      # - /lookie/driver/torso/control/joint_states
+      # - /lookie/driver/left_arm/feedback/joint_states
+      # - /lookie/driver/left_arm/control/joint_states
+      # - /lookie/driver/right_arm/feedback/joint_states
+      # - /lookie/driver/right_arm/control/joint_states
   imu:
     9axis:
       checkFrameRate: 200
