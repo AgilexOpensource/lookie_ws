@@ -74,7 +74,7 @@ repositories:
   navigation/agx_3dnav_opensource:
     type: git
     url: https://github.com/AgilexOpensource/agx_3dnav_opensource.git
-    version: 3a7a4250fcf889a59c0b0307dddb5937c9e09d70
+    version: dc170f83c262a6b7ebdc6bd7473fdaa7f2b33809
   platform/launch-control-ros2:
     type: git
     url: https://github.com/AgilexOpensource/launch-control-ros2.git
