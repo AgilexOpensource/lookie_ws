@@ -66,7 +66,7 @@ repositories:
   drivers/imu/hi04_can_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_can_ros2.git
-    version: 0df11df803e35ddfa7ff99c02fe59465b2ab0124
+    version: 4c21fe586aa989fde7c7969a0489fe7bfa1ad703
   drivers/imu/hi04_serial_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_serial_ros2.git
