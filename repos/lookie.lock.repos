@@ -6,7 +6,7 @@ repositories:
   control/kstone_ros:
     type: git
     url: https://github.com/AgilexOpensource/kstone_ros.git
-    version: eb83869bf261dd623880abe41f807038ea7009ed
+    version: c6f379c462321a83e58d6d87df0dede68f503aa1
   description/convert_meshes_to_glb:
     type: git
     url: https://github.com/AgilexOpensource/convert_meshes_to_glb.git
@@ -18,7 +18,7 @@ repositories:
   drivers/actuator/fold_ros:
     type: git
     url: https://github.com/AgilexOpensource/fold_ros.git
-    version: 64777b63d7303411096a130c6f5bb9f69c077d6f
+    version: b2f9bcdfffcf14bc6c18ee0fcc410116d83de644
   drivers/actuator/head_ros:
     type: git
     url: https://github.com/AgilexOpensource/head_ros.git
@@ -34,7 +34,7 @@ repositories:
   drivers/camera/camera-compress-ros2:
     type: git
     url: https://github.com/AgilexOpensource/camera-compress-ros2.git
-    version: a79632eb122ce21d0db968b51c6e672eb42ceaaa
+    version: a1375750960c29fd45f65b39e1da4f4965f4f825
   drivers/camera/camera_fisheye_ros2:
     type: git
     url: https://github.com/AgilexOpensource/camera_fisheye_ros2.git
@@ -66,24 +66,28 @@ repositories:
   drivers/imu/hi04_can_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_can_ros2.git
-    version: 3eec92e87c472ab4537c03b524efab0ddee2b260
+    version: 0df11df803e35ddfa7ff99c02fe59465b2ab0124
   drivers/imu/hi04_serial_ros2:
     type: git
     url: https://github.com/AgilexOpensource/hi04_serial_ros2.git
-    version: 0.2.0
+    version: 0936b61d4773a721dc901e928599ba387abc3d20
   navigation/agx_3dnav_opensource:
     type: git
     url: https://github.com/AgilexOpensource/agx_3dnav_opensource.git
-    version: c99d80c1000bfa290f95d50d73955ecdb6f31a21
+    version: 3a7a4250fcf889a59c0b0307dddb5937c9e09d70
   platform/launch-control-ros2:
     type: git
     url: https://github.com/AgilexOpensource/launch-control-ros2.git
-    version: bc90f99c50ec6fa532e913656fac728de4a30deb
+    version: a59b04c306f3d6480b1b8929d5117055ea8daf17
+  platform/rosboard-ros2:
+    type: git
+    url: https://github.com/AgilexOpensource/rosboard-ros2.git
+    version: 33d5b5cb40e5def519a061c4b7202688e15619ee
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
-    version: c0decbd07b1feb1635be34aa4fc9d9b466ab880e
+    version: cd872e47e384d43966b32d8357ef598aac9d860b
   teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
-    version: 419e26584645ef9f0e05cb9379a9d1196290004f
+    version: b8cbc4da9332f99e9620f7096fb5efa1a5ff106e

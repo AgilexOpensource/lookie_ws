@@ -4,7 +4,7 @@
 
 ## 代码放在哪里
 
-- 与本工作空间耦合：放在对应分类目录下，随本仓库提交。例如 `src/drivers/camera/camera_bringup`，用于启动本机型的相机。
+- 与本工作空间耦合：随本仓库提交即可，建议（非强制）放到 `src/robot/` 下。例如 `src/robot/imu_bringup`，用本机型的 CAN 接口名与串口启动两路 IMU。
 - 可被其他项目复用：使用独立仓库，并加入清单（见下文）。例如 `src/drivers/camera/realsense-ros`，RealSense 相机驱动，被众多机器人使用。
 
 代码可以先随本仓库开发，可复用后再拆为独立仓库（见[拆分为独立仓库](#拆分为独立仓库)）。

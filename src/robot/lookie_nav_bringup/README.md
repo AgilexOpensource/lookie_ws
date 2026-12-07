@@ -24,12 +24,12 @@ colcon build --symlink-install --packages-up-to lookie_nav_bringup \
 不经整机、直接接底盘驱动时，改用 `agx_3dnav_bringup` 加底盘驱动包。
 
 参数与 `agx_3dnav_bringup` 的同名 launch 相同，外参、速度话题等同名参数在命令行上优先；
-另加 `platform:=`、`namespace:=`：
+另加 `platform:=`、`namespace:=`。整机按 `namespace:=lookie` 启动时，导航也要传同样的值：
 
 ```bash
-ros2 launch lookie_nav_bringup mapping.launch.py   # 建图
+ros2 launch lookie_nav_bringup mapping.launch.py namespace:=lookie   # 建图
 src/navigation/agx_3dnav_opensource/scripts/save_map.sh   # 建图完成后保存
-ros2 launch lookie_nav_bringup nav.launch.py       # 导航
+ros2 launch lookie_nav_bringup nav.launch.py namespace:=lookie       # 导航
 ```
 
 开机后在 RViz 用 **2D Pose Estimate** 给初值，`/localization/valid` 变为 true 后
@@ -38,12 +38,12 @@ Nav2 自动启动。
 `nav.launch.py` 也可以拆开分阶段启动：
 
 ```bash
-ros2 launch lookie_nav_bringup lio.launch.py mode:=nav
+ros2 launch lookie_nav_bringup lio.launch.py mode:=nav namespace:=lookie
 ros2 launch agx_3dnav_bringup relocalization.launch.py      # 与机型无关
-ros2 launch lookie_nav_bringup nav2.launch.py rviz:=true
+ros2 launch lookie_nav_bringup nav2.launch.py rviz:=true namespace:=lookie
 ```
 
-导航仓库的 `scripts/nav.sh`、`mapping.sh` 加 `NAV_BRINGUP=lookie_nav_bringup` 即按本包启动，
+导航仓库的 `scripts/nav.sh`、`mapping.sh` 加 `NAV_BRINGUP=lookie_nav_bringup NAV_ARGS=namespace:=lookie` 即按本包启动，
 各阶段分 gnome-terminal 标签页，便于调试。
 
 ## 坐标系：两棵 TF 树并存
@@ -96,10 +96,10 @@ graph TD
 ## 检查
 
 ```bash
-ros2 topic echo --once /neo/driver/chassis/odom --field pose.pose.position   # 底盘在线
-ros2 launch lookie_nav_bringup lio.launch.py mode:=nav
+ros2 topic echo --once /lookie/driver/chassis/odom --field pose.pose.position   # 底盘在线
+ros2 launch lookie_nav_bringup lio.launch.py mode:=nav namespace:=lookie
 ros2 run tf2_ros tf2_echo odom livox_frame
 ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"   # Nav2 起来后
-ros2 topic echo /neo/navigation/cmd_vel
+ros2 topic echo /lookie/navigation/cmd_vel
 ```
 

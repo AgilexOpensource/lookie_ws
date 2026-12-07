@@ -1,0 +1,23 @@
+# Chassis IMU (HI04 over CAN). The interface name comes from tools/can_tools/can_bus.json.
+# Root key is /** because the node runs inside a namespace, where a bare node-name key
+# does not match; each process here holds exactly one node.
+/**:
+  ros__parameters:
+    port_name: ""  # Legacy alias; when set it overrides channel.
+    channel: "can_chassis_imu"
+    can_interface: "socketcan"
+    node_id: 8
+    frame_id: "imu_link"  # Frame of the chassis IMU in lookie_description.
+    quaternion_order: "wxyz"
+    normalize_quaternion: true
+    publish_imu: true
+    publish_tf: false  # The URDF already defines imu_link; do not publish a competing TF.
+    tf_parent_frame: "world"
+    # Relative names resolve to <chassis_namespace>/<name>, by default /imu_chassis/*.
+    acceleration_topic: "acceleration_mg"
+    angular_velocity_topic: "angular_velocity_dps"
+    euler_topic: "euler_deg"
+    quaternion_topic: "quaternion"
+    pressure_topic: "pressure"
+    inclinometer_topic: "inclinometer_deg"
+    imu_topic: "imu"
