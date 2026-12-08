@@ -1,0 +1,68 @@
+# lookie mcap -> episode 目录 -> hdf5 的转换配置。
+#
+# 结构与 config/data_params.yaml 的 dataInfo 一致:
+#   <分组>/<子类>: names 与 topics 按顺序一一对应。
+# 支持的 <分组>/<子类>:
+#   camera/color     sensor_msgs/CompressedImage (jpeg)
+#   camera/depth     sensor_msgs/CompressedImage (rvl compressed 16UC1)
+#   arm/jointState   sensor_msgs/JointState
+#   imu/9axis        sensor_msgs/Imu
+#   robotBase/odometry  nav_msgs/Odometry
+#   robotBase/velocity  geometry_msgs/Twist 或 TwistStamped
+# bag 里不存在的话题只会告警并跳过，不会中断转换。
+#
+# 与录制用的 data_params.yaml 不同的地方:
+#   * 深度 names 去掉了 _rvl 后缀，因为这里默认把 RVL 解码成 16 位 PNG
+timeDiffLimit: 0.03   # 同步时各传感器与基准帧的最大时间差 (秒)
+
+dataInfo:
+  camera:
+    color:
+      names:
+      - head_color
+      - fisheye_color
+      - left_color
+      - right_color
+      - torso_color
+      topics:
+      - /camera_head/color/image_rect_raw
+      - /camera_fisheye/color/image_raw
+      - /camera_left/color/image_rect_raw
+      - /camera_right/color/image_rect_raw
+      - /camera_torso/color/image_rect_raw
+    depth:
+      names:
+      - head_depth
+      - left_depth
+      - right_depth
+      - torso_depth
+      topics:
+      - /camera_head/aligned_depth_to_color/image_raw
+      - /camera_left/aligned_depth_to_color/image_raw
+      - /camera_right/aligned_depth_to_color/image_raw
+      - /camera_torso/aligned_depth_to_color/image_raw
+  arm:
+    jointState:
+      names:
+      - body_joint
+      topics:
+      - /lookie/driver/feedback/joint_states
+  imu:
+    9axis:
+      names:
+      - head_imu
+      - chassis_imu
+      topics:
+      - /imu_head/imu
+      - /imu_chassis/imu
+  robotBase:
+    odometry:
+      names:
+      - chassis_odom
+      topics:
+      - /lookie/driver/chassis/odom
+    # velocity:
+    #   names:
+    #   - chassis_cmd
+    #   topics:
+    #   - /lookie/driver/chassis/cmd_vel
