@@ -14,7 +14,7 @@ repositories:
   description/lookie_description:
     type: git
     url: https://github.com/AgilexOpensource/lookie_description.git
-    version: 887b52ccc8d09353e6a225b50d41788781a89354
+    version: 30daa80a64b97674831b50ea64bd4c592e114f4a
   drivers/actuator/fold_ros:
     type: git
     url: https://github.com/AgilexOpensource/fold_ros.git
@@ -86,7 +86,7 @@ repositories:
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
-    version: 0c78f0668a6865f00133e47144bfa31c9ad531df
+    version: d2b9b48a44a007f496b3f5f62a90e6b64b9abf5f
   teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
