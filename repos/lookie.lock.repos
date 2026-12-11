@@ -78,7 +78,7 @@ repositories:
   platform/launch-control-ros2:
     type: git
     url: https://github.com/AgilexOpensource/launch-control-ros2.git
-    version: 823d9d73ef0b838750ef712fa53e121f4d247e94
+    version: 70acedde0286d21d2bf3151b0a9c1d4af34c4253
   platform/rosboard-ros2:
     type: git
     url: https://github.com/AgilexOpensource/rosboard-ros2.git
