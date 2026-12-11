@@ -1,5 +1,3 @@
-topic: /lookie/diagnostics/can
-
 # Example lower bounds; tune these against your normal operating modes.
 devices:
   - name: can_chassis_imu

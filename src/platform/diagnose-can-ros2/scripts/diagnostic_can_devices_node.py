@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Publish YAML-configured SocketCAN diagnostics with ROS 2."""
 
-import argparse
 import collections
 import dataclasses
 import json
@@ -10,6 +9,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 import time
 
@@ -17,6 +17,7 @@ import time
 OK, WARN, ERROR, STALE = 0, 1, 2, 3
 SAMPLE_COUNT = 2
 SAMPLE_TIMEOUT = 3.5
+RELATIVE_TOPIC = "diagnostics/can"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -125,12 +126,9 @@ def load_config(path):
 			raise ValueError("Invalid YAML: " + str(exc)) from exc
 	if not isinstance(document, dict):
 		raise ValueError("YAML root must be a mapping")
-	unknown = set(document) - {"topic", "devices"}
+	unknown = set(document) - {"devices"}
 	if unknown:
 		raise ValueError("Unknown configuration keys: " + str(unknown))
-	topic = document.get("topic", "/diagnostics")
-	if not isinstance(topic, str) or not topic:
-		raise ValueError("topic must be a non-empty string")
 	entries = document.get("devices")
 	if not isinstance(entries, list) or not entries:
 		raise ValueError("devices must be a non-empty list")
@@ -150,7 +148,7 @@ def load_config(path):
 			raise ValueError(name + ": min_fps must be a finite non-negative number")
 		names.add(name)
 		devices.append(DeviceConfig(name, bitrate, float(min_fps)))
-	return topic, devices
+	return devices
 
 
 def read_links(ip_command):
@@ -242,22 +240,14 @@ class CanbusloadMonitor:
 			self.error = ""
 
 
-def main(args=None):
-	parser = argparse.ArgumentParser(description=__doc__)
-	parser.add_argument(
-		"--config",
-		default=default_config_path(),
-		help="YAML configuration path (default: share/diagnose_can_ros2/config/can_devices.yaml)",
-	)
-	options, ros_args = parser.parse_known_args(args)
-	try:
-		topic, devices = load_config(options.config)
-	except (OSError, ValueError, ImportError) as exc:
-		parser.error("Cannot load configuration: " + str(exc))
-	canbusload_command, ip_command = shutil.which("canbusload"), shutil.which("ip")
-	if not canbusload_command or not ip_command:
-		parser.error("Install can-utils and iproute2; canbusload and ip must be on PATH")
+def expanded_topic(node):
+	namespace = node.get_namespace()
+	if namespace in ("", "/"):
+		return "/" + RELATIVE_TOPIC
+	return namespace.rstrip("/") + "/" + RELATIVE_TOPIC
 
+
+def main(args=None):
 	try:
 		import rclpy
 		from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
@@ -265,12 +255,26 @@ def main(args=None):
 		from rclpy.executors import ExternalShutdownException
 		from rclpy.node import Node
 	except ImportError as exc:
-		parser.error("ROS 2 dependencies unavailable; source /opt/ros/humble/setup.bash: " + str(exc))
+		raise SystemExit("ROS 2 dependencies unavailable; source /opt/ros/humble/setup.bash: " + str(exc))
 
 	class DiagnosticCanDevicesNode(Node):
 		def __init__(self):
 			super().__init__("diagnostic_can_devices")
-			self.publisher = self.create_publisher(DiagnosticArray, topic, 10)
+			self.declare_parameter("config", default_config_path())
+			self.monitors = []
+			self.timer = None
+			self.publisher = None
+			self.ip_command = None
+
+		def start(self):
+			config_path = self.get_parameter("config").get_parameter_value().string_value
+			devices = load_config(config_path)
+			canbusload_command, ip_command = shutil.which("canbusload"), shutil.which("ip")
+			if not canbusload_command or not ip_command:
+				raise RuntimeError("Install can-utils and iproute2; canbusload and ip must be on PATH")
+			self.ip_command = ip_command
+			topic = expanded_topic(self)
+			self.publisher = self.create_publisher(DiagnosticArray, RELATIVE_TOPIC, 10)
 			self.monitors = [CanbusloadMonitor(config, canbusload_command) for config in devices]
 			self.timer = self.create_timer(
 				2.0, self.publish_diagnostics, clock=Clock(clock_type=ClockType.STEADY_TIME)
@@ -280,7 +284,7 @@ def main(args=None):
 		def publish_diagnostics(self):
 			system_error = ""
 			try:
-				links = read_links(ip_command)
+				links = read_links(self.ip_command)
 			except (OSError, subprocess.SubprocessError, ValueError, KeyError) as exc:
 				links = {}
 				system_error = str(exc)
@@ -312,22 +316,34 @@ def main(args=None):
 			self.publisher.publish(message)
 
 		def stop(self):
-			self.timer.cancel()
+			if self.timer is not None:
+				self.timer.cancel()
 			for monitor in self.monitors:
 				monitor.stop()
 
-	rclpy.init(args=[parser.prog] + ros_args)
+	rclpy.init(args=args)
 	node = None
+	exit_code = 0
 	try:
 		node = DiagnosticCanDevicesNode()
+		node.start()
 		rclpy.spin(node)
 	except (KeyboardInterrupt, ExternalShutdownException):
 		pass
+	except (OSError, ValueError, ImportError, RuntimeError) as exc:
+		message = "Cannot start: " + str(exc)
+		if node is not None:
+			node.get_logger().fatal(message)
+		else:
+			print(message, file=sys.stderr)
+		exit_code = 2
 	finally:
 		if node is not None:
 			node.stop()
 			node.destroy_node()
 		rclpy.try_shutdown()
+	if exit_code:
+		raise SystemExit(exit_code)
 
 
 if __name__ == "__main__":
