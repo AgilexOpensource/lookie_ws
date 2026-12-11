@@ -97,6 +97,24 @@ def evaluate_device(config, link, samples, now, monitor_error=""):
 	return OK, "Bitrate and frame rate meet requirements", values
 
 
+def default_config_path():
+	try:
+		from ament_index_python.packages import get_package_share_directory
+
+		installed = os.path.join(
+			get_package_share_directory("diagnose_can_ros2"),
+			"config",
+			"can_devices.yaml",
+		)
+		if os.path.isfile(installed):
+			return installed
+	except Exception:
+		pass
+	return os.path.normpath(
+		os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "can_devices.yaml")
+	)
+
+
 def load_config(path):
 	import yaml
 
@@ -228,8 +246,8 @@ def main(args=None):
 	parser = argparse.ArgumentParser(description=__doc__)
 	parser.add_argument(
 		"--config",
-		default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "can_devices.yaml"),
-		help="YAML configuration path (default: can_devices.yaml beside this script)",
+		default=default_config_path(),
+		help="YAML configuration path (default: share/diagnose_can_ros2/config/can_devices.yaml)",
 	)
 	options, ros_args = parser.parse_known_args(args)
 	try:

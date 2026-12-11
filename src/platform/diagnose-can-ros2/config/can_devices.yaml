@@ -1,4 +1,4 @@
-topic: /agx_wheelarm_can_devices_diagnostics
+topic: /lookie/diagnostics/can
 
 # Example lower bounds; tune these against your normal operating modes.
 devices:
