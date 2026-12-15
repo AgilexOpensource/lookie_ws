@@ -86,7 +86,7 @@ repositories:
   robot/lookie_ros:
     type: git
     url: https://github.com/AgilexOpensource/lookie_ros.git
-    version: e565342d120fa87232151011e1c61d89d3fb5f56
+    version: cef0d33fe56ee577e60617fdbfb0355771513ecc
   teleop/xr_media_ros:
     type: git
     url: https://github.com/AgilexOpensource/xr_media_ros.git
