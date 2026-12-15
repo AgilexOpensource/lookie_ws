@@ -60,3 +60,26 @@ rosdep 能解析的依赖在 `package.xml` 中声明。需用 pip 安装的 Pyth
 vcs export --exact-with-tags src > repos/lookie.lock.repos
 vcs export --exact-with-tags tools > repos/tools.lock.repos
 ```
+
+## 发布
+
+1. 从被锁定的仓库往上逐级推送：先推送有改动的仓库；`lookie_ros` 自带的 `lookie.lock.repos` 或 `requirements.lock.txt` 锁定了它们时，用 `lookie_ros` 的 `scripts/lock_repos.py`、`scripts/lock_python.py` 更新后推送 `lookie_ros`；最后按[更新锁定文件](#更新锁定文件)更新本仓库并推送。提交信息沿用已有风格，不加 `Co-authored-by` 等署名行。
+2. 在推送后的最终 commit 上打 tag 并推送：
+
+   ```bash
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+   已正式发布的 tag 不再移动。发布后发现问题时，修正后发下一个补丁版本。
+3. 生成发布文件，默认写到 `../release/vX.Y.Z/`：
+
+   ```bash
+   scripts/make_release.py vX.Y.Z
+   ```
+
+   脚本先检查：tag 指向 HEAD，HEAD 已推送，各仓库干净且处于锁定版本，`src/platform/rosboard-ros2/bin/startup` 存在。随后按锁定版本生成 `lookie_ws-vX.Y.Z.tar.gz`：只含源码，每个仓库和子模块只保留锁定的那一个提交的浅 `.git`，不含 `build/`、`install/`、`log/` 和 `__pycache__`。同时输出 `startup`、`SHA256SUMS`；`RELEASE_NOTES.md` 不存在时生成骨架。
+4. 用英文填写 `RELEASE_NOTES.md`。章节固定为 Summary、Changes since、Assets、Getting started、Upgrading from、Pinned repositories，只填注释标出的部分，填完删除注释：
+   - Changes：按模块分组，组标题写明仓库和版本，如 **IMU** (`hi04_can_ros2` `266b1ac`)；按代码改动描述行为。
+   - Upgrading：只写本版需要的步骤，如需重装的 git 包、需重新编译的包、是否要删除 `build/` 和 `install/`、需重启的节点。
+5. 在 GitHub 新建 Release：选该 tag，标题 `lookie_ws vX.Y.Z`，正文用 `RELEASE_NOTES.md`，上传 tar.gz、`startup` 和 `SHA256SUMS`。
